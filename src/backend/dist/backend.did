@@ -1,0 +1,119 @@
+type UserId = principal;
+type User = 
+ record {
+   createdAt: Timestamp;
+   id: UserId;
+   name: text;
+   role: Role;
+ };
+type Timestamp = int;
+type TaskStatus = 
+ variant {
+   Completed;
+   InProgress;
+   Open;
+ };
+type Task = 
+ record {
+   assignedTo: UserId;
+   createdAt: Timestamp;
+   createdBy: UserId;
+   description: opt text;
+   dueDate: opt Timestamp;
+   id: text;
+   leadId: opt text;
+   priority: Priority;
+   status: TaskStatus;
+   title: text;
+   updatedAt: Timestamp;
+ };
+type Role = 
+ variant {
+   Admin;
+   SalesAgent;
+ };
+type Result_3 = 
+ variant {
+   err: text;
+   ok;
+ };
+type Result_2 = 
+ variant {
+   err: text;
+   ok: Lead;
+ };
+type Result_1 = 
+ variant {
+   err: text;
+   ok: Task;
+ };
+type Result = 
+ variant {
+   err: text;
+   ok: User;
+ };
+type Priority = 
+ variant {
+   High;
+   Low;
+   Medium;
+ };
+type LeadStage = 
+ variant {
+   ClosedLost;
+   ClosedWon;
+   Negotiation;
+   Prospect;
+   Qualified;
+ };
+type Lead = 
+ record {
+   company: text;
+   createdAt: Timestamp;
+   email: text;
+   id: text;
+   name: text;
+   ownerId: UserId;
+   phone: text;
+   stage: LeadStage;
+   updatedAt: Timestamp;
+ };
+type Activity = 
+ record {
+   actionType: text;
+   actorId: UserId;
+   actorName: text;
+   id: text;
+   newValue: opt text;
+   oldValue: opt text;
+   targetId: text;
+   targetName: text;
+   targetType: text;
+   timestamp: Timestamp;
+ };
+service : {
+  createLead: (name: text, company: text, email: text, phone: text, stage:
+   LeadStage) -> (Result_2);
+  createTask: (title: text, description: opt text, dueDate: opt Timestamp,
+   priority: Priority, assignedTo: UserId, leadId: opt text) -> (Result_1);
+  deleteLead: (id: text) -> (Result_3);
+  deleteTask: (id: text) -> (Result_3);
+  getAllActivity: (actorId: opt UserId, actionType: opt text) ->
+   (vec Activity) query;
+  getAllUsers: () -> (vec User) query;
+  getLeadById: (id: text) -> (opt Lead) query;
+  getLeads: () -> (vec Lead) query;
+  getMe: () -> (opt User) query;
+  getRecentActivity: (limit: nat) -> (vec Activity) query;
+  getTaskById: (id: text) -> (opt Task) query;
+  getTasks: () -> (vec Task) query;
+  registerUser: (name: text) -> (Result);
+  updateLead: (id: text, name: opt text, company: opt text, email: opt text,
+   phone: opt text, stage: opt LeadStage) -> (Result_2);
+  updateLeadStage: (id: text, stage: LeadStage) -> (Result_2);
+  updateTask: (id: text, title: opt text, description: opt text, dueDate:
+   opt Timestamp, priority: opt Priority, assignedTo: opt UserId, leadId:
+   opt text) -> (Result_1);
+  updateTaskStatus: (id: text, status: TaskStatus) -> (Result_1);
+  updateUserRole: (userId: UserId, role: text) -> (Result);
+}

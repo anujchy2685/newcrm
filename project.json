@@ -1,0 +1,24 @@
+{
+  "overview": "A full-featured CRM system for managing leads, tracking sales pipelines, assigning tasks, and monitoring team performance — with role-based access for admins and sales agents.",
+  "features": [
+    "Role-based access control (Admin / Sales Agent)",
+    "Lead management with 5-stage pipeline (Prospect → Closed Won)",
+    "Task creation, assignment, and status tracking",
+    "Dashboard analytics with pipeline chart and task stats",
+    "Activity audit log of all user actions",
+    "User management (admin view)",
+    "Mobile-responsive sidebar navigation",
+    "Light/dark mode toggle"
+  ],
+  "category": "productivity",
+  "tags": [
+    "crm",
+    "sales",
+    "leads",
+    "tasks",
+    "analytics",
+    "pipeline",
+    "role-based-access"
+  ],
+  "last_updated": "2026-04-27T13:59:15.310Z"
+}

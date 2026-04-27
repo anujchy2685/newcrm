@@ -1,0 +1,85 @@
+// Version: 1.0.0
+type Activity__191200494 =
+  {
+    actionType : Text;
+    actorId : UserId__158757552;
+    actorName : Text;
+    id : Text;
+    newValue : ?Text;
+    oldValue : ?Text;
+    targetId : Text;
+    targetName : Text;
+    targetType : Text;
+    timestamp : Timestamp__301639476
+  };
+type LeadStage__510343801 =
+  {#ClosedLost; #ClosedWon; #Negotiation; #Prospect; #Qualified};
+type Lead__531162083 =
+  {
+    company : Text;
+    createdAt : Timestamp__301639476;
+    email : Text;
+    id : Text;
+    name : Text;
+    ownerId : UserId__158757552;
+    phone : Text;
+    stage : LeadStage__510343801;
+    updatedAt : Timestamp__301639476
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Priority__695711595 = {#High; #Low; #Medium};
+type Role__717780527 = {#Admin; #SalesAgent};
+type TaskStatus__843367325 = {#Completed; #InProgress; #Open};
+type Task__431803600 =
+  {
+    assignedTo : UserId__158757552;
+    createdAt : Timestamp__301639476;
+    createdBy : UserId__158757552;
+    description : ?Text;
+    dueDate : ?Timestamp__301639476;
+    id : Text;
+    leadId : ?Text;
+    priority : Priority__695711595;
+    status : TaskStatus__843367325;
+    title : Text;
+    updatedAt : Timestamp__301639476
+  };
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type User__98118558 =
+  {
+    createdAt : Timestamp__301639476;
+    id : UserId__158757552;
+    name : Text;
+    role : Role__717780527
+  };
+actor {
+  stable activities :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Activity__191200494]];
+      var elementIndex : Nat__490723111
+    };
+  stable var activityCounter : {var value : Nat};
+  stable var leadCounter : {var value : Nat};
+  stable leads :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Lead__531162083]];
+      var elementIndex : Nat__490723111
+    };
+  stable var taskCounter : {var value : Nat};
+  stable tasks :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Task__431803600]];
+      var elementIndex : Nat__490723111
+    };
+  stable users :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?User__98118558]];
+      var elementIndex : Nat__490723111
+    }
+};
